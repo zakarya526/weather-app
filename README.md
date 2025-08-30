@@ -26,6 +26,10 @@ A feature-rich weather application built with React Native, showcasing modern mo
 - ✨ **Smooth Animations** - Micro-interactions and transitions
 - 📱 **Responsive Design** - Optimized for all screen sizes
 
+## Note
+
+- Weather Api are Hard coded for testing purpose 
+
 ## 🛠️ Tech Stack
 
 - **Frontend:** React Native with Expo
