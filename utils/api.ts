@@ -1,6 +1,10 @@
 import { Platform } from "react-native";
 import { getCachedData, isConnected, setCachedData } from "./networkAndCache";
 
+// OpenWeatherMap API configuration
+const OPENWEATHER_API_KEY = "b70c288a76953f64a9c9e45128b408d0";
+const OPENWEATHER_BASE_URL = "https://api.openweathermap.org/data/2.5";
+
 // Function to get local IP address dynamically
 const getLocalIPAddress = async (): Promise<string> => {
   try {
@@ -55,6 +59,91 @@ export interface WeatherData {
   windSpeed: number;
   icon: string;
 }
+
+// New interface for OpenWeatherMap API response
+export interface OpenWeatherData {
+  id: number;
+  city: string;
+  temperature: number;
+  condition: string;
+  humidity: number;
+  windSpeed: number;
+  icon: string;
+  feelsLike?: number;
+  pressure?: number;
+  visibility?: number;
+  sunrise?: number;
+  sunset?: number;
+  description?: string;
+}
+
+// Helper function to map OpenWeatherMap condition to icon
+const mapWeatherConditionToIcon = (condition: string): string => {
+  const conditionLower = condition.toLowerCase();
+
+  if (conditionLower.includes("clear")) return "sunny";
+  if (conditionLower.includes("clouds")) return "partly-cloudy";
+  if (conditionLower.includes("rain") || conditionLower.includes("drizzle"))
+    return "rainy";
+  if (conditionLower.includes("snow")) return "snowy";
+  if (conditionLower.includes("thunderstorm")) return "thunderstorm";
+  if (conditionLower.includes("mist") || conditionLower.includes("fog"))
+    return "foggy";
+  if (conditionLower.includes("haze") || conditionLower.includes("smoke"))
+    return "hazy";
+
+  return "partly-cloudy"; // default
+};
+
+// Fetch weather data from OpenWeatherMap API using coordinates
+export const fetchWeatherByCoordinates = async (
+  latitude: number,
+  longitude: number
+): Promise<OpenWeatherData | null> => {
+  try {
+    const connected = await isConnected();
+    if (!connected) {
+      throw new Error("No internet connection available");
+    }
+
+    const url = `${OPENWEATHER_BASE_URL}/weather?lat=${latitude}&lon=${longitude}&appid=${OPENWEATHER_API_KEY}&units=metric`;
+    console.log("Fetching weather from OpenWeatherMap API:", url);
+
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const data = await response.json();
+    console.log("OpenWeatherMap API response:", data);
+
+    // Transform OpenWeatherMap data to our format
+    const weatherData: OpenWeatherData = {
+      id: Date.now(), // Generate unique ID
+      city: data.name || "Unknown Location",
+      temperature: Math.round(data.main?.temp || 0),
+      condition: data.weather?.[0]?.main || "Unknown",
+      humidity: data.main?.humidity || 0,
+      windSpeed: Math.round((data.wind?.speed || 0) * 3.6), // Convert m/s to km/h
+      icon: mapWeatherConditionToIcon(data.weather?.[0]?.main || ""),
+      feelsLike: Math.round(data.main?.feels_like || 0),
+      pressure: data.main?.pressure || 0,
+      visibility: data.visibility ? Math.round(data.visibility / 1000) : 0, // Convert to km
+      sunrise: data.sys?.sunrise || 0,
+      sunset: data.sys?.sunset || 0,
+      description: data.weather?.[0]?.description || "",
+    };
+
+    // Cache the weather data
+    const cacheKey = `weather_${latitude}_${longitude}`;
+    await setCachedData(cacheKey, weatherData);
+
+    return weatherData;
+  } catch (error) {
+    console.error("Error fetching weather by coordinates:", error);
+    throw new Error("Failed to fetch weather data for your location");
+  }
+};
 
 // Use different URLs for different platforms
 const getApiBaseUrl = async (): Promise<string> => {

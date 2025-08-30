@@ -44,6 +44,15 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
+        name="current-location"
+        options={{
+          title: "Current",
+          tabBarIcon: ({ color }) => (
+            <Ionicons name="location" size={28} color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
         name="explore"
         options={{
           title: "Search",

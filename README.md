@@ -25,7 +25,7 @@ A feature-rich weather application built with React Native, showcasing modern mo
 
 - 🌙 **Auto Light/Dark Mode** - Automatically switches based on time of day
 - 📡 **Offline Mode** - Access cached weather data without internet
-- 📍 **Current Location** - Get weather for your current location
+- 📍 **Current Location** - Get weather for your current location using GPS coordinates
 - ⚡ **Performance Optimized** - Smooth scrolling with FlatList and memoization
 - 💾 **Persistent Storage** - All data saved locally using AsyncStorage
 - 🔄 **Pull to Refresh** - Swipe down to update weather data
@@ -45,7 +45,7 @@ A feature-rich weather application built with React Native, showcasing modern mo
 - **Storage:** AsyncStorage
 - **Data Source:** JSON Server (local API simulation)
 - **Icons:** React Native Vector Icons
-- **Location:** React Native Geolocation Service
+- **Location:** Expo Location with GPS coordinates and reverse geocoding
 - **Styling:** StyleSheet with dynamic theming
 
 ## 📋 Prerequisites
@@ -84,7 +84,15 @@ npm install react-native-geolocation-service
 npm install --save-dev json-server
 ```
 
-### 4️⃣ Setup JSON Server
+### 4️⃣ Location Permissions
+
+The app requires location permissions to access your current location for weather information:
+
+- **iOS:** Location access will be requested when you first open the Current Location tab
+- **Android:** Location permissions are automatically requested
+- **Web:** Location access is handled by the browser
+
+### 5️⃣ Setup JSON Server
 
 ```bash
 # Install JSON Server globally

@@ -25,7 +25,7 @@ import {
   getWeatherCardAccessibilityHint,
   getWeatherDescription,
 } from "../utils/accessibility";
-import { WeatherData } from "../utils/api";
+import { OpenWeatherData, WeatherData } from "../utils/api";
 import {
   getAccessibleWeatherTheme,
   getWeatherIconName,
@@ -35,7 +35,7 @@ import { WeatherCardGradient } from "./WeatherGradient";
 const { width: screenWidth } = Dimensions.get("window");
 
 interface WeatherCardProps {
-  weather: WeatherData;
+  weather: WeatherData | OpenWeatherData;
   onPress?: () => void;
   isCompact?: boolean;
 }
@@ -43,6 +43,13 @@ interface WeatherCardProps {
 const getWeatherIcon = (condition: string) => {
   const iconName = getWeatherIconName(condition);
   return iconName;
+};
+
+// Helper function to check if weather data has extended information
+const hasExtendedWeatherData = (
+  weather: WeatherData | OpenWeatherData
+): weather is OpenWeatherData => {
+  return "feelsLike" in weather && weather.feelsLike !== undefined;
 };
 
 export const WeatherCard: React.FC<WeatherCardProps> = ({
@@ -360,6 +367,63 @@ export const WeatherCard: React.FC<WeatherCardProps> = ({
               </Text>
             </View>
           </View>
+
+          {/* Extended weather information for OpenWeatherMap data */}
+          {hasExtendedWeatherData(weather) && (
+            <View style={styles.extendedDetails}>
+              {weather.feelsLike !== undefined && (
+                <View style={styles.detailItem}>
+                  <Ionicons
+                    name="thermometer"
+                    size={16}
+                    color={theme.secondaryColor}
+                  />
+                  <Text
+                    style={[
+                      styles.detailText,
+                      { color: colors.text.secondary },
+                    ]}
+                  >
+                    Feels like {getTemperatureDisplay(weather.feelsLike)}
+                  </Text>
+                </View>
+              )}
+              {weather.pressure !== undefined && (
+                <View style={styles.detailItem}>
+                  <MaterialCommunityIcons
+                    name="gauge"
+                    size={16}
+                    color={theme.secondaryColor}
+                  />
+                  <Text
+                    style={[
+                      styles.detailText,
+                      { color: colors.text.secondary },
+                    ]}
+                  >
+                    {weather.pressure} hPa
+                  </Text>
+                </View>
+              )}
+              {weather.visibility !== undefined && (
+                <View style={styles.detailItem}>
+                  <MaterialCommunityIcons
+                    name="eye"
+                    size={16}
+                    color={theme.secondaryColor}
+                  />
+                  <Text
+                    style={[
+                      styles.detailText,
+                      { color: colors.text.secondary },
+                    ]}
+                  >
+                    {weather.visibility} km
+                  </Text>
+                </View>
+              )}
+            </View>
+          )}
         </View>
       </TouchableOpacity>
     </Animated.View>
@@ -492,6 +556,13 @@ const styles = StyleSheet.create({
     paddingTop: Spacing.sm,
     borderTopWidth: 1,
     borderTopColor: "rgba(255, 255, 255, 0.1)",
+  },
+  extendedDetails: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    paddingTop: Spacing.sm,
+    borderTopWidth: 1,
+    borderTopColor: "rgba(255, 255, 255, 0.05)",
   },
   compactFooter: {
     flexDirection: "row",
