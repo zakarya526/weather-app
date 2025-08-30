@@ -6,9 +6,21 @@ A feature-rich weather application built with React Native, showcasing modern mo
 
 ## 📱 Screenshots
 
-| Home Screen                                                                 | Search                                                                          | Favorites                                                                             | Dark Mode                                                                 |
-| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| ![Home](https://via.placeholder.com/200x400/4A90E2/FFFFFF?text=Home+Screen) | ![Search](https://via.placeholder.com/200x400/50C878/FFFFFF?text=Search+Screen) | ![Favorites](https://via.placeholder.com/200x400/FFB347/FFFFFF?text=Favorites+Screen) | ![Dark](https://via.placeholder.com/200x400/2C3E50/FFFFFF?text=Dark+Mode) |
+| Home Screen                                     | Search & Explore                                     | Favorites & Settings                                     | Current Location                                     |
+| ----------------------------------------------- | ---------------------------------------------------- | -------------------------------------------------------- | ---------------------------------------------------- |
+| ![Home Screen](assets/screenshots/IMG_2437.PNG) | ![Search & Explore](assets/screenshots/IMG_2438.PNG) | ![Favorites & Settings](assets/screenshots/IMG_2439.PNG) | ![Current Location](assets/screenshots/IMG_2440.PNG) |
+
+| Weather Details                                     | Dark Mode                                     | Offline State                                     | App Navigation                                     |
+| --------------------------------------------------- | --------------------------------------------- | ------------------------------------------------- | -------------------------------------------------- |
+| ![Weather Details](assets/screenshots/IMG_2441.PNG) | ![Dark Mode](assets/screenshots/IMG_2442.PNG) | ![Offline State](assets/screenshots/IMG_2443.PNG) | ![App Navigation](assets/screenshots/IMG_2444.PNG) |
+
+| Additional Features                                     | UI Components                                     | Responsive Design                                     | Performance                                     |
+| ------------------------------------------------------- | ------------------------------------------------- | ----------------------------------------------------- | ----------------------------------------------- |
+| ![Additional Features](assets/screenshots/IMG_2445.PNG) | ![UI Components](assets/screenshots/IMG_2446.PNG) | ![Responsive Design](assets/screenshots/IMG_2447.PNG) | ![Performance](assets/screenshots/IMG_2448.PNG) |
+
+| Final Screenshot                                     |
+| ---------------------------------------------------- |
+| ![Final Screenshot](assets/screenshots/IMG_2449.PNG) |
 
 ## ✨ Features
 
